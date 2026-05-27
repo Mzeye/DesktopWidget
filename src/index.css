@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Theme CSS Variables (defaults = light) ===== */
+:root,
+[data-theme="light"] {
+  --w-bg: rgba(255,255,255,0.72);
+  --w-surface: rgba(245,244,240,0.60);
+  --w-card: rgba(255,255,255,0.72);
+  --w-cardBorder: rgba(255,255,255,0.50);
+  --w-cardShadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.03), inset 0 1px 0 rgba(255,255,255,0.4);
+  --w-cardHoverShadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.5);
+  --w-text: #2c2c2c;
+  --w-textSecondary: #6b6b6b;
+  --w-muted: #9c9c98;
+  --w-accent: #eef1f5;
+  --w-accentHover: #e4e8ee;
+  --w-border: #e8e6e0;
+  --w-today: #e8edf2;
+  --w-done: #d4d8de;
+  --w-inputBg: rgba(255,255,255,0.60);
+  --w-toggleOn: rgba(147,180,210,0.70);
+  --w-toggleOff: #e8e6e0;
+  --w-kbdBg: rgba(255,255,255,0.60);
+}
+
+[data-theme="dark"] {
+  --w-bg: rgba(30,30,34,0.78);
+  --w-surface: rgba(40,40,46,0.70);
+  --w-card: rgba(44,44,50,0.80);
+  --w-cardBorder: rgba(255,255,255,0.08);
+  --w-cardShadow: 0 1px 3px rgba(0,0,0,0.20), 0 2px 8px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.04);
+  --w-cardHoverShadow: 0 1px 4px rgba(0,0,0,0.30), 0 4px 16px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.06);
+  --w-text: #e0e0e0;
+  --w-textSecondary: #a0a0a4;
+  --w-muted: #707076;
+  --w-accent: #3a3d48;
+  --w-accentHover: #464a56;
+  --w-border: #3a3a40;
+  --w-today: #2d3340;
+  --w-done: #3a3d44;
+  --w-inputBg: rgba(255,255,255,0.06);
+  --w-toggleOn: rgba(120,160,200,0.60);
+  --w-toggleOff: #4a4a52;
+  --w-kbdBg: rgba(255,255,255,0.08);
+}
+
+[data-theme="warm"] {
+  --w-bg: rgba(250,245,238,0.75);
+  --w-surface: rgba(245,238,228,0.62);
+  --w-card: rgba(252,248,242,0.74);
+  --w-cardBorder: rgba(220,210,195,0.50);
+  --w-cardShadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.03), inset 0 1px 0 rgba(255,255,255,0.5);
+  --w-cardHoverShadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.6);
+  --w-text: #3d3028;
+  --w-textSecondary: #6b5d52;
+  --w-muted: #9c8e82;
+  --w-accent: #efe5d8;
+  --w-accentHover: #e8dcc8;
+  --w-border: #d8cec0;
+  --w-today: #e8ddd0;
+  --w-done: #d8cec0;
+  --w-inputBg: rgba(255,250,242,0.65);
+  --w-toggleOn: rgba(190,160,130,0.65);
+  --w-toggleOff: #d8cec0;
+  --w-kbdBg: rgba(255,250,242,0.60);
+}
+
+[data-theme="glass"] {
+  --w-bg: rgba(255,255,255,0.38);
+  --w-surface: rgba(255,255,255,0.22);
+  --w-card: rgba(255,255,255,0.32);
+  --w-cardBorder: rgba(255,255,255,0.35);
+  --w-cardShadow: 0 1px 3px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.02), inset 0 1px 0 rgba(255,255,255,0.30);
+  --w-cardHoverShadow: 0 1px 4px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.03), inset 0 1px 0 rgba(255,255,255,0.40);
+  --w-text: #2c2c2c;
+  --w-textSecondary: #555555;
+  --w-muted: #8a8a86;
+  --w-accent: rgba(240,240,245,0.45);
+  --w-accentHover: rgba(235,235,240,0.55);
+  --w-border: rgba(255,255,255,0.30);
+  --w-today: rgba(200,210,225,0.40);
+  --w-done: rgba(200,200,210,0.40);
+  --w-inputBg: rgba(255,255,255,0.30);
+  --w-toggleOn: rgba(147,180,210,0.55);
+  --w-toggleOff: rgba(200,200,210,0.40);
+  --w-kbdBg: rgba(255,255,255,0.30);
+}
+
+/* ===== Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  background: transparent;
+  border-radius: 12px;
+}
+
+/* ===== Widget Card ===== */
+.widget-card {
+  background: var(--w-card);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid var(--w-cardBorder);
+  border-radius: 12px;
+  box-shadow: var(--w-cardShadow);
+  height: 100%;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease;
+}
+
+.widget-card:hover {
+  box-shadow: var(--w-cardHoverShadow);
+  border-color: color-mix(in srgb, var(--w-cardBorder) 80%, var(--w-text));
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--w-muted) 20%, transparent); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--w-muted) 40%, transparent); }
+
+/* ===== Selection ===== */
+::selection { background: color-mix(in srgb, var(--w-accent) 60%, transparent); }
+
+/* ===== Drag regions ===== */
+[data-drag-handle] {
+  -webkit-app-region: drag;
+  cursor: grab;
+}
+[data-drag-handle]:active { cursor: grabbing; }
+
+/* All interactive elements must override inherited drag */
+input, button, textarea, select,
+[role="button"], [role="switch"], [role="checkbox"], [role="slider"],
+[data-no-drag] {
+  -webkit-app-region: no-drag;
+}
+
+/* Locked state */
+[data-locked="true"] { cursor: default; }
+[data-locked="true"] [data-drag-handle] { cursor: default; -webkit-app-region: no-drag; }
+
+/* ===== Animations ===== */
+@keyframes widgetEnter {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.widget-card { animation: widgetEnter 0.2s ease-out; }
+
+@keyframes fadeComplete {
+  from { opacity: 1; }
+  to { opacity: 0.4; text-decoration: line-through; }
+}
+
+/* ===== Focus ===== */
+input:focus, textarea:focus { outline: none; }
+
+/* ===== Glass theme: extra blur ===== */
+[data-theme="glass"] .widget-card {
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
